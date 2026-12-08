@@ -1,0 +1,22 @@
+name: Safety scan
+
+# Runs on every pull request: makes sure no drafts, keys, private paths,
+# partner names or internal money figures get into the approved version.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Repo safety scan
+        run: python3 tools/check.py --repo
+      - name: Draft checker self-test
+        run: python3 tools/test_check.py
